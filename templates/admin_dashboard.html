@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-top d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</h2>
+    <span class="text-muted" style="font-size:0.85rem;">logged in as <strong>Admin</strong></span>
+</div>
+
+<!-- stat boxes at top -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="num">{{ total_students }}</div>
+            <div class="lbl"><i class="bi bi-people me-1"></i>Students</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="num">{{ total_companies }}</div>
+            <div class="lbl"><i class="bi bi-building me-1"></i>Companies</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="num">{{ total_drives }}</div>
+            <div class="lbl"><i class="bi bi-megaphone me-1"></i>Drives</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card">
+            <div class="num">{{ total_applications }}</div>
+            <div class="lbl"><i class="bi bi-file-earmark-text me-1"></i>Applications</div>
+        </div>
+    </div>
+</div>
+
+<!-- pending alerts if any -->
+{% if pending_companies > 0 or pending_drives > 0 %}
+<div class="row g-3 mb-4">
+    {% if pending_companies > 0 %}
+    <div class="col-md-6">
+        <div class="card p-3" style="border-color: var(--accent-yellow);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div style="color:var(--accent-yellow); font-weight:bold;">{{ pending_companies }} company pending</div>
+                    <div class="text-muted" style="font-size:0.82rem;">waiting for your approval</div>
+                </div>
+                <a href="{{ url_for('admin_companies') }}" class="btn btn-warning btn-sm">Review</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% if pending_drives > 0 %}
+    <div class="col-md-6">
+        <div class="card p-3" style="border-color: var(--accent-yellow);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div style="color:var(--accent-yellow); font-weight:bold;">{{ pending_drives }} drive pending</div>
+                    <div class="text-muted" style="font-size:0.82rem;">waiting for your approval</div>
+                </div>
+                <a href="{{ url_for('admin_drives') }}" class="btn btn-warning btn-sm">Review</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- nav cards -->
+<div class="row g-3">
+    <div class="col-md-6 col-lg-3">
+        <a href="{{ url_for('admin_companies') }}" class="card p-3 d-block text-decoration-none drive-card">
+            <i class="bi bi-building" style="font-size:1.8rem; color:var(--accent);"></i>
+            <div class="mt-2" style="color:var(--text-main);">Manage Companies</div>
+            <div class="text-muted" style="font-size:0.8rem;">approve, reject, blacklist</div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <a href="{{ url_for('admin_students') }}" class="card p-3 d-block text-decoration-none drive-card">
+            <i class="bi bi-people" style="font-size:1.8rem; color:var(--accent-green);"></i>
+            <div class="mt-2" style="color:var(--text-main);">Manage Students</div>
+            <div class="text-muted" style="font-size:0.8rem;">view, blacklist, delete</div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <a href="{{ url_for('admin_drives') }}" class="card p-3 d-block text-decoration-none drive-card">
+            <i class="bi bi-megaphone" style="font-size:1.8rem; color:var(--accent-yellow);"></i>
+            <div class="mt-2" style="color:var(--text-main);">Placement Drives</div>
+            <div class="text-muted" style="font-size:0.8rem;">approve or reject drives</div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <a href="{{ url_for('admin_applications') }}" class="card p-3 d-block text-decoration-none drive-card">
+            <i class="bi bi-file-earmark-text" style="font-size:1.8rem; color:#bc8cff;"></i>
+            <div class="mt-2" style="color:var(--text-main);">All Applications</div>
+            <div class="text-muted" style="font-size:0.8rem;">full application history</div>
+        </a>
+    </div>
+</div>
+
+{% endblock %}

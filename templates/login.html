@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card p-4">
+            <h4 class="mb-4" style="color:var(--accent);">
+                <i class="bi bi-lock me-2"></i>Login
+            </h4>
+            <!-- role dropdown decides which table we check against -->
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Login As</label>
+                    <select name="role" class="form-select" required>
+                        <option value="student">Student</option>
+                        <option value="company">Company</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email / Username</label>
+                    <input type="text" name="email" class="form-control" placeholder="enter email or username" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+            <hr style="border-color: var(--border-col);">
+            <div class="text-center text-muted" style="font-size:0.9rem;">
+                New here?
+                <a href="{{ url_for('register_student') }}">Student Register</a> |
+                <a href="{{ url_for('register_company') }}">Company Register</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

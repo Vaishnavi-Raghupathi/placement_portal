@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Company Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-top d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-building me-2"></i>{{ company.company_name }}</h2>
+    <a href="{{ url_for('create_drive') }}" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-circle me-1"></i>Post New Drive
+    </a>
+</div>
+
+<!-- company info row -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted" style="font-size:0.78rem;">STATUS</div>
+            <span class="badge badge-{{ company.approval_status }} mt-1">{{ company.approval_status }}</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted" style="font-size:0.78rem;">HR CONTACT</div>
+            <div>{{ company.hr_contact or '—' }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted" style="font-size:0.78rem;">WEBSITE</div>
+            {% if company.website %}
+                <a href="{{ company.website }}" target="_blank">{{ company.website }}</a>
+            {% else %}—{% endif %}
+        </div>
+    </div>
+</div>
+
+<h5 class="mb-3" style="color:var(--text-dim);">your drives</h5>
+
+{% for d in drives %}
+<div class="drive-card">
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <h6 class="mb-1">{{ d.job_title }}</h6>
+            <div class="text-muted" style="font-size:0.82rem;">
+                {% if d.package %}<i class="bi bi-cash me-1"></i>{{ d.package }} &nbsp;{% endif %}
+                {% if d.location %}<i class="bi bi-geo-alt me-1"></i>{{ d.location }} &nbsp;{% endif %}
+                {% if d.deadline %}<i class="bi bi-calendar me-1"></i>deadline: {{ d.deadline }}{% endif %}
+            </div>
+            <div class="mt-1">
+                <span class="badge badge-{{ d.status }}">{{ d.status }}</span>
+                <span class="ms-2 text-muted" style="font-size:0.82rem;">
+                    <i class="bi bi-people me-1"></i>{{ d.applicant_count }} applicant(s)
+                </span>
+            </div>
+        </div>
+        <div class="d-flex gap-1 flex-wrap justify-content-end">
+            <a href="{{ url_for('drive_applicants', drive_id=d.drive_id) }}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-people"></i> View
+            </a>
+            <a href="{{ url_for('edit_drive', drive_id=d.drive_id) }}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-pencil"></i>
+            </a>
+            {% if d.status != 'closed' %}
+            <a href="{{ url_for('close_drive', drive_id=d.drive_id) }}" class="btn btn-warning btn-sm">Close</a>
+            {% endif %}
+            <a href="{{ url_for('delete_drive', drive_id=d.drive_id) }}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('delete this drive?')">
+                <i class="bi bi-trash"></i>
+            </a>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card p-4 text-center text-muted">
+    no drives posted yet. <a href="{{ url_for('create_drive') }}">post your first one</a>
+</div>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Student Register{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h4 class="mb-4" style="color:var(--accent);">
+                <i class="bi bi-mortarboard me-2"></i>Student Registration
+            </h4>
+            <form method="POST">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email *</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password *</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="text" name="phone" class="form-control">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Degree</label>
+                        <input type="text" name="degree" class="form-control" placeholder="B.Tech, M.Tech...">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Branch</label>
+                        <input type="text" name="branch" class="form-control" placeholder="CSE, ECE...">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">CGPA</label>
+                        <input type="number" name="cgpa" class="form-control" step="0.01" min="0" max="10">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Graduation Year</label>
+                    <input type="number" name="graduation_year" class="form-control" placeholder="2025">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+            </form>
+            <div class="text-center mt-3 text-muted" style="font-size:0.9rem;">
+                already have an account? <a href="{{ url_for('login') }}">login</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

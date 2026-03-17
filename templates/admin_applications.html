@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Applications - Admin{% endblock %}
+{% block content %}
+
+<div class="page-top">
+    <h2><i class="bi bi-file-earmark-text me-2"></i>All Applications</h2>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>App ID</th>
+                    <th>Student</th>
+                    <th>Company</th>
+                    <th>Job</th>
+                    <th>Applied On</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in applications %}
+                <tr>
+                    <td class="text-muted">#{{ a.application_id }}</td>
+                    <td>
+                        <div>{{ a.student_name }}</div>
+                        <div class="text-muted" style="font-size:0.78rem;">{{ a.student_email }}</div>
+                    </td>
+                    <td>{{ a.company_name }}</td>
+                    <td>{{ a.job_title }}</td>
+                    <td class="text-muted" style="font-size:0.82rem;">
+                        {{ a.applied_at[:10] if a.applied_at else '—' }}
+                    </td>
+                    <td>
+                        <span class="badge badge-{{ a.status }}">{{ a.status }}</span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">no applications yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

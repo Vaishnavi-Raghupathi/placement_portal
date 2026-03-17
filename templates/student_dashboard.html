@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-top d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-mortarboard me-2"></i>{{ student.name }}</h2>
+    <a href="{{ url_for('edit_student_profile') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-pencil me-1"></i>Edit Profile
+    </a>
+</div>
+
+<!-- quick stats at top -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card p-3 text-center">
+            <div style="font-size:1.8rem; color:var(--accent);">{{ student.cgpa or '—' }}</div>
+            <div class="text-muted" style="font-size:0.78rem;">CGPA</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-3 text-center">
+            <div>{{ student.branch or '—' }}</div>
+            <div class="text-muted" style="font-size:0.78rem;">Branch</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-3 text-center">
+            <div>{{ student.degree or '—' }}</div>
+            <div class="text-muted" style="font-size:0.78rem;">Degree</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-3 text-center">
+            <div>{{ student.graduation_year or '—' }}</div>
+            <div class="text-muted" style="font-size:0.78rem;">Grad Year</div>
+        </div>
+    </div>
+</div>
+
+<!-- open drives they havent applied to -->
+<h5 class="mb-3" style="color:var(--text-dim);">
+    <i class="bi bi-megaphone me-2"></i>open drives
+</h5>
+
+{% if drives %}
+    {% for d in drives %}
+    <div class="drive-card">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h6 class="mb-1">{{ d.job_title }}</h6>
+                <div class="text-muted" style="font-size:0.82rem; margin-bottom:0.3rem;">{{ d.company_name }}</div>
+                <div class="text-muted" style="font-size:0.8rem;">
+                    {% if d.package %}<i class="bi bi-cash me-1"></i>{{ d.package }} &nbsp;{% endif %}
+                    {% if d.location %}<i class="bi bi-geo-alt me-1"></i>{{ d.location }} &nbsp;{% endif %}
+                    {% if d.deadline %}<i class="bi bi-calendar me-1"></i>deadline: {{ d.deadline }}{% endif %}
+                </div>
+                {% if d.eligibility %}
+                <div class="mt-1 text-muted" style="font-size:0.78rem;">
+                    <i class="bi bi-check-circle me-1"></i>{{ d.eligibility }}
+                </div>
+                {% endif %}
+            </div>
+            <a href="{{ url_for('apply_to_drive', drive_id=d.drive_id) }}" class="btn btn-primary btn-sm ms-2">
+                Apply
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card p-4 text-center text-muted mb-4">no open drives right now</div>
+{% endif %}
+
+<!-- application history -->
+<h5 class="mt-4 mb-3" style="color:var(--text-dim);">
+    <i class="bi bi-clock-history me-2"></i>my applications
+</h5>
+
+{% if applications %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Job</th>
+                    <th>Package</th>
+                    <th>Applied</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in applications %}
+                <tr>
+                    <td>{{ a.company_name }}</td>
+                    <td>{{ a.job_title }}</td>
+                    <td class="text-muted">{{ a.package or '—' }}</td>
+                    <td class="text-muted" style="font-size:0.82rem;">
+                        {{ a.applied_at[:10] if a.applied_at else '—' }}
+                    </td>
+                    <td>
+                        <span class="badge badge-{{ a.status }}">{{ a.status }}</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="card p-4 text-center text-muted">haven't applied to anything yet</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Applicants - {{ drive.job_title }}{% endblock %}
+{% block content %}
+
+<div class="page-top d-flex justify-content-between align-items-center">
+    <div>
+        <h2><i class="bi bi-people me-2"></i>{{ drive.job_title }}</h2>
+        <div class="text-muted" style="font-size:0.85rem;">{{ applicants|length }} applicant(s)</div>
+    </div>
+    <a href="{{ url_for('company_dashboard') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Branch</th>
+                    <th>CGPA</th>
+                    <th>Resume</th>
+                    <th>Applied</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ap in applicants %}
+                <tr>
+                    <td><strong>{{ ap.name }}</strong></td>
+                    <td class="text-muted" style="font-size:0.82rem;">{{ ap.email }}</td>
+                    <td class="text-muted">{{ ap.branch or '—' }}</td>
+                    <td>{{ ap.cgpa or '—' }}</td>
+                    <td>
+                        {% if ap.resume_filename %}
+                            <a href="{{ url_for('static', filename='uploads/' + ap.resume_filename) }}"
+                               target="_blank" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-file-pdf"></i>
+                            </a>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted" style="font-size:0.78rem;">
+                        {{ ap.applied_at[:10] if ap.applied_at else '—' }}
+                    </td>
+                    <td>
+                        <span class="badge badge-{{ ap.status }}">{{ ap.status }}</span>
+                    </td>
+                    <td>
+                        <!-- shortlist, select, reject buttons -->
+                        <div class="d-flex gap-1 flex-wrap">
+                            <a href="{{ url_for('update_application_status', application_id=ap.application_id, new_status='shortlisted') }}"
+                               class="btn btn-sm" style="background:#bc8cff;color:#0d1117;font-size:0.72rem;">Short</a>
+                            <a href="{{ url_for('update_application_status', application_id=ap.application_id, new_status='selected') }}"
+                               class="btn btn-success btn-sm" style="font-size:0.72rem;">Select</a>
+                            <a href="{{ url_for('update_application_status', application_id=ap.application_id, new_status='rejected') }}"
+                               class="btn btn-danger btn-sm" style="font-size:0.72rem;">Reject</a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">no applicants yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

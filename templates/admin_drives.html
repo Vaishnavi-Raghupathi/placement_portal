@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Drives - Admin{% endblock %}
+{% block content %}
+
+<div class="page-top">
+    <h2><i class="bi bi-megaphone me-2"></i>Placement Drives</h2>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Company</th>
+                    <th>Job Title</th>
+                    <th>Package</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in drives %}
+                <tr>
+                    <td class="text-muted">#{{ d.drive_id }}</td>
+                    <td>{{ d.company_name }}</td>
+                    <td><strong>{{ d.job_title }}</strong></td>
+                    <td class="text-muted">{{ d.package or '—' }}</td>
+                    <td class="text-muted">{{ d.deadline or '—' }}</td>
+                    <td>
+                        <span class="badge badge-{{ d.status }}">{{ d.status }}</span>
+                    </td>
+                    <td>
+                        {% if d.status == 'pending' %}
+                        <div class="d-flex gap-1">
+                            <a href="{{ url_for('drive_action', drive_id=d.drive_id, action='approve') }}" class="btn btn-success btn-sm">Approve</a>
+                            <a href="{{ url_for('drive_action', drive_id=d.drive_id, action='reject') }}" class="btn btn-danger btn-sm">Reject</a>
+                        </div>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">no drives yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
